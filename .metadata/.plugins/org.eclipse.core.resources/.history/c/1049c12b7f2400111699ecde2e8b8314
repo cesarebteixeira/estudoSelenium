@@ -1,0 +1,47 @@
+package br.prefeitura.rio.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+import br.prefeitura.rio.base.BasePage;
+
+public class HomePage extends BasePage {
+
+    private By campoBusca = By.xpath("//span[contains(text() ,'Do que você precisa')]");
+    private By botaoCursos = By.xpath("//span[contains(text() ,'Ver cursos')]");
+    private By categoriaTransporte = By.xpath("//span[text()='Transporte']");
+    private By tituloSecaoServicos = By.xpath("//h3[contains(text(),'Serviços')]");
+
+    public HomePage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void acessarHome() {
+        driver.get("https://pref.rio");
+    }
+
+    public void esperarPaginaCarregar() {
+        esperarVisibilidade(campoBusca);
+    }
+    
+
+    public boolean campoBuscaEstaVisivel() {
+        return elementoEstaVisivel(campoBusca);
+    }
+
+    public void buscarServico(String texto) {
+        digitar(campoBusca, texto);
+    }
+
+    public void clicarEmCursos() {
+        clicar(botaoCursos);
+    }
+
+    public void clicarCategoriaTransporte() {
+        clicar(categoriaTransporte);
+    }
+
+   // public boolean secaoServicosVisivel() {
+   //     return elementoEstaVisivel(tituloSecaoServicos);
+   // }
+}

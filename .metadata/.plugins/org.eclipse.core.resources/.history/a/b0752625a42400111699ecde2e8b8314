@@ -1,0 +1,53 @@
+package br.prefeitura.rio.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+import br.prefeitura.rio.base.BasePage;
+
+public class HomePage extends BasePage {
+
+    private By campoBusca = By.xpath("//a[@href=\"/busca\"]");
+    private By botaoCursos = By.xpath("//span[contains(text() ,'Ver cursos')]");
+  //  private By categoriaTransporte = By.xpath("//span[text()='Transporte']");
+    private By categoriaTransporte = By.xpath("//span[normalize-space()='Transporte']/ancestor::a[1]");
+    private By tituloSecaoServicos = By.xpath("//h3[contains(text(),'Serviços')]");
+    private By areaBuscaVisivel = By.xpath("//*[contains(normalize-space(.),'Do que você precisa')]");
+    private By inputBusca = By.xpath("//input[contains(@placeholder,'Do que você precisa') or contains(@aria-label,'Do que você precisa')]");
+    private By cardVerCursos = By.xpath("//span[normalize-space()='Ver cursos']/ancestor::div[@role='button'][1]");
+    private By areaDeBusca = By.xpath("//span[text()='Do que você precisa?']");
+
+    public HomePage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void acessarHome() {
+        driver.get("https://pref.rio");
+    }
+
+    public void esperarPaginaCarregar() {
+   //     esperarVisibilidade(campoBusca);
+    	 esperarVisibilidade(areaDeBusca);
+    }
+    
+
+    public boolean campoBuscaEstaVisivel() {
+        return elementoEstaVisivel(campoBusca);
+    }
+
+    public void buscarServico(String texto) {
+        digitar(campoBusca, texto);
+    }
+
+    public void clicarEmCursos() {
+        clicar(botaoCursos);
+    }
+
+    public void clicarCategoriaTransporte() {
+        clicar(categoriaTransporte);
+    }
+
+    public boolean secaoServicosVisivel() {
+        return elementoEstaVisivel(tituloSecaoServicos);
+    }
+}

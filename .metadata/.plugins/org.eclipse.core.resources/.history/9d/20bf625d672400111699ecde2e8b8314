@@ -1,0 +1,20 @@
+package br.prefeitura.rio.tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import br.prefeitura.rio.base.BaseTest;
+import br.prefeitura.rio.pages.HomePage;
+
+public class HomeTest extends BaseTest {
+
+    @Test
+    public void deveAbrirGoogleComSucesso() {
+        HomePage homePage = new HomePage(driver);
+
+        homePage.acessar("https://www.google.com");
+        String titulo = homePage.obterTitulo();
+
+        Assert.assertTrue(titulo.contains("Google"));
+    }
+}

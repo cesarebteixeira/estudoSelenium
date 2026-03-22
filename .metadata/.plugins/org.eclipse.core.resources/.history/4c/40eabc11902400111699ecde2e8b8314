@@ -1,0 +1,34 @@
+package br.prefeitura.rio.tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import br.prefeitura.rio.base.BaseTest;
+import br.prefeitura.rio.pages.HomePage;
+
+public class HomePageTest extends BaseTest {
+
+    @Test
+    public void deveCarregarPaginaInicialComSucesso() {
+        HomePage home = new HomePage(driver);
+
+        home.acessarHome();
+        home.esperarPaginaCarregar();
+
+        Assert.assertTrue(home.buscaVisivel(), "Link de busca não está visível");
+        Assert.assertTrue(home.maisAcessadosVisivel(), "Seção Mais acessados não está visível");
+        Assert.assertTrue(home.cardIptuVisivel(), "Card IPTU não está visível");
+    }
+
+    @Test
+    public void deveAbrirTelaDeBuscaAoClicarNaBusca() {
+        HomePage home = new HomePage(driver);
+
+        home.acessarHome();
+        home.esperarPaginaCarregar();
+        home.clicarNaBusca();
+
+        Assert.assertTrue(driver.getCurrentUrl().contains("/busca"),
+                "A navegação para a tela de busca não ocorreu");
+    }
+}

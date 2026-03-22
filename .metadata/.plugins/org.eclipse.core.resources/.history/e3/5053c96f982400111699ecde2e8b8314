@@ -1,0 +1,54 @@
+package br.prefeitura.rio.tests;
+
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import br.prefeitura.rio.base.BaseTest;
+import br.prefeitura.rio.pages.HomePage;
+
+public class HomePageTest extends BaseTest {
+
+    public HomePageTest(WebDriver driver) {
+		super(driver);
+		// TODO Auto-generated constructor stub
+	}
+
+	@Test
+    public void deveCarregarPaginaInicialComSucesso() {
+
+        HomePage home = new HomePage(driver);
+
+        home.acessarHome();
+        home.esperarPaginaCarregar();
+
+        Assert.assertTrue(home.campoBuscaEstaVisivel(), "Campo de busca não está visível");
+       Assert.assertTrue(home.secaoServicosVisivel(), "Seção de serviços não está visível");
+    }
+
+    @Test
+    public void deveBuscarServico() {
+
+        HomePage home = new HomePage(driver);
+
+        home.acessarHome();
+        home.esperarPaginaCarregar();
+
+        home.buscarServico("IPTU");
+
+        // Aqui futuramente podemos validar sugestão/autocomplete
+    }
+
+    @Test
+    public void deveAcessarCategoriaTransporte() {
+
+        HomePage home = new HomePage(driver);
+
+        home.acessarHome();
+        home.esperarPaginaCarregar();
+
+        home.clicarCategoriaTransporte();
+
+        // depois podemos validar navegação
+    }
+}
